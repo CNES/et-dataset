@@ -910,6 +910,11 @@ def add(
             method=temp_method,
             interp_type=interp_type,
         )
+        # Rename dewpoint temperature
+        if TempVariable.TD.value in updated_data.data_vars:
+            updated_data = updated_data.rename(
+                {f"{TempVariable.TD.value}": "tdp"}
+            )
     ###########
     # Radiation
     ###########
