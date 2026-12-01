@@ -32,7 +32,7 @@ dependencies = [
   "xarray",
   "earthaccess",
   "sensorsio",
-  "pyBVNET @ git+https://forge.ird.fr/cesbio/modelisation/pybvnet.git@473e4d7490808011b87d4edac91abd16ff93df99",
+  "pyBVNET @ git+https://forge.ird.fr/cesbio/modelisation/pybvnet.git@026609c6dd23d240e975e3add6fb13929e145b6a",
   "scikit-image",
   "requests",
   "pyarrow",

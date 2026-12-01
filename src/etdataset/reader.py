@@ -7,7 +7,7 @@
 Module for reading remote sensing products
 """
 
-import datetime
+import datetime as dt
 import os
 from abc import abstractmethod
 from dataclasses import dataclass, field
@@ -52,8 +52,8 @@ class ProductReader:
     crs: CRS | None = None
     _bb: rio.coords.BoundingBox = field(init=False, repr=False)
     _crs: CRS = field(init=False, repr=False)
-    date: datetime.date = field(init=False)
-    time: datetime.time = field(init=False)
+    date: dt.date = field(init=False)
+    time: dt.time = field(init=False)
     resolution: float = field(default=RESOLUTION)
 
     def rename_bands(self, data: xr.Dataset, name_mapping: dict) -> xr.Dataset:
@@ -310,7 +310,7 @@ class LandsatReader(ProductReader):
                 "cos(Rel_Azimuth)",
             ],
             satellite=self.satellite,
-            version="V3.1",
+            version="V2.0",
         )
 
         # Delete angles
